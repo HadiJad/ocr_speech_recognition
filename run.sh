@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start the tinyASR Django web app in the foreground.
-# Usage: ./run.sh [port]        (default port 8000, host 127.0.0.1)
-#        HOST=0.0.0.0 ./run.sh 8000
+# Usage: ./run.sh [port]        (default port 8004, host 127.0.0.1)
+#        HOST=0.0.0.0 ./run.sh 8004
 # Optional .env file in the project root is loaded automatically.
 set -euo pipefail
 
@@ -15,7 +15,7 @@ if [ -f "$ROOT/.env" ]; then
   set +a
 fi
 
-PORT="${1:-${PORT:-8000}}"
+PORT="${1:-${PORT:-8004}}"
 HOST="${HOST:-127.0.0.1}"
 PY="$ROOT/.venv/bin/python"
 

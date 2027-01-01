@@ -14,7 +14,7 @@ if [ -f "$ROOT/.env" ]; then
 fi
 
 HOST="${2:-${HOST:-0.0.0.0}}"
-PORT="${1:-${PORT:-8000}}"
+PORT="${1:-${PORT:-8004}}"
 
 RUN_DIR="$ROOT/data/run"
 mkdir -p "$RUN_DIR"

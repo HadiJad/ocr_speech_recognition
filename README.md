@@ -24,7 +24,7 @@
 cd /path/to/tinyASR
 ./install.sh --systemd      # نصب کامل + ساخت سرویس tinyasr.service (نیاز به sudo/root)
 # یا بدون systemd:
-./install.sh                # یا ./install.sh --no-models / --all-models / --port 8000
+./install.sh                # یا ./install.sh --no-models / --all-models / --port 8004
 ```
 
 `install.sh` این کارها را انجام می‌دهد: ساخت `.venv` و نصب وابستگی‌ها، **نصب خودکار پیش‌نیازهای ساخت در صورت نبودن**
@@ -37,10 +37,10 @@ cd /path/to/tinyASR
 مدیریت سرویس در پس‌زمینه (PID و لاگ در `data/run/`):
 
 ```bash
-./start.sh [port] [host]    # اجرا در پس‌زمینه (پیش‌فرض 0.0.0.0:8000)
+./start.sh [port] [host]    # اجرا در پس‌زمینه (پیش‌فرض 0.0.0.0:8004)
 ./stop.sh                   # توقف
 ./restart.sh                # راه‌اندازی مجدد
-./run.sh [port]             # اجرای مستقیم در ترمینال (پیش‌فرض 127.0.0.1:8000)
+./run.sh [port]             # اجرای مستقیم در ترمینال (پیش‌فرض 127.0.0.1:8004)
 ```
 
 با systemd: `systemctl status|restart|stop tinyasr` و لاگ با `journalctl -u tinyasr -f`.
@@ -49,14 +49,14 @@ cd /path/to/tinyASR
 
 ```bash
 cd /home/diha/Desktop/tinyASR
-./start.sh 8000 127.0.0.1    # پس‌زمینه
+./start.sh 8004 127.0.0.1    # پس‌زمینه
 # یا
-./run.sh              # روی http://127.0.0.1:8000
+./run.sh              # روی http://127.0.0.1:8004
 ./run.sh 9000         # پورت دلخواه
-HOST=0.0.0.0 ./run.sh 8000   # در دسترس برای دستگاه‌های دیگر شبکهٔ محلی
+HOST=0.0.0.0 ./run.sh 8004   # در دسترس برای دستگاه‌های دیگر شبکهٔ محلی
 ```
 
-سپس در مرورگر `http://127.0.0.1:8000` را باز کنید و با `admin` / `admin123` وارد شوید.
+سپس در مرورگر `http://127.0.0.1:8004` را باز کنید و با `admin` / `admin123` وارد شوید.
 صفحهٔ رونویسی گفتار در `/`، صفحهٔ **خط‌خوان (تشخیص متن فارسی)** در `/ocr/`،
 **تنظیمات زبان‌های گفتار** در `/settings/`، **مدل‌ها** در `/models/` و **پنل ادمین** در `/admin/` در دسترس است.
 
@@ -92,7 +92,7 @@ HOST=0.0.0.0 ./run.sh 8000   # در دسترس برای دستگاه‌های د
 | **ورود و کاربران** | صفحهٔ `/login/`، خروج با POST؛ ساخت کاربران توسط ادمین در `/admin/`؛ کاربر پیش‌فرض `admin` / `admin123` |
 | **تنظیمات زبان گفتار** | صفحهٔ `/settings/`: جست‌وجو و نصب هر زبان دلخواه (فقط برای رونویسی گفتار، بی‌ربط به OCR) با نوار پیشرفت |
 | **زبان رابط و تم** | انتخابگر فارسی/English/Deutsch/Русский در هدر (RTL/LTR خودکار) + کلید روشن/تاریک با ذخیره در مرورگر |
-| **پنل ادمین** | `http://127.0.0.1:8000/admin/` (ادمین پیش‌فرض: `admin` / `admin123`) |
+| **پنل ادمین** | `http://127.0.0.1:8004/admin/` (ادمین پیش‌فرض: `admin` / `admin123`) |
 | **خط‌خوان (OCR فارسی)** | صفحهٔ `/ocr/`: آپلود عکس/اسکن/PDF و تشخیص متن چاپی فارسی روی CPU (حدود ۱ ثانیه برای هر صفحه) |
 | **علامت‌گذاری نامطمئن‌ها** | کلمات/اعداد نامطمئن با `⟦…⟧` (در UI به‌صورت هایلایت زرد) و خطوط نامطمئن با `? ` پیشوند مشخص می‌شوند |
 | **PDF چندصفحه‌ای** | انتخاب محدودهٔ صفحات (مثلاً `1-3,5`) و تب جداگانه برای هر صفحه |
@@ -208,13 +208,13 @@ libtinyasr.so (Rust: TinyASR INT4 Zipformer + Silero VAD + tinypar)
 
 ```bash
 # 1) گرفتن کوکی و توکن CSRF
-curl -s -c cj.txt http://127.0.0.1:8000/ -o index.html
+curl -s -c cj.txt http://127.0.0.1:8004/ -o index.html
 TOKEN=$(grep -o 'csrf-token" content="[^"]*' index.html | sed 's/.*content="//')
 
 # 2) رونویسی با تشخیص خودکار زبان و مدل
-curl -s -b cj.txt -H "X-CSRFToken: $TOKEN" -H "Referer: http://127.0.0.1:8000/" \
+curl -s -b cj.txt -H "X-CSRFToken: $TOKEN" -H "Referer: http://127.0.0.1:8004/" \
   -F "audio=@sample.mp3" -F model=auto -F language=auto -F beam=4 \
-  http://127.0.0.1:8000/api/transcribe/ | python3 -m json.tool
+  http://127.0.0.1:8004/api/transcribe/ | python3 -m json.tool
 ```
 
 پاسخ موفق:
@@ -280,11 +280,11 @@ curl -s -b cj.txt -H "X-CSRFToken: $TOKEN" -H "Referer: http://127.0.0.1:8000/" 
 نمونه با curl:
 
 ```bash
-curl -s -c cj.txt http://127.0.0.1:8000/ocr/ -o ocr.html
+curl -s -c cj.txt http://127.0.0.1:8004/ocr/ -o ocr.html
 TOKEN=$(grep -o 'csrf-token" content="[^"]*' ocr.html | sed 's/.*content="//')
-curl -s -b cj.txt -H "X-CSRFToken: $TOKEN" -H "Referer: http://127.0.0.1:8000/ocr/" \
+curl -s -b cj.txt -H "X-CSRFToken: $TOKEN" -H "Referer: http://127.0.0.1:8004/ocr/" \
   -F "file=@scan.pdf" -F "pages=1-2" -F "nastaliq=0" -F "as_printed=0" \
-  http://127.0.0.1:8000/api/ocr/ | python3 -m json.tool
+  http://127.0.0.1:8004/api/ocr/ | python3 -m json.tool
 ```
 
 پاسخ موفق همان ساختار پاسخ صوت است به‌اضافهٔ `kind` (`image`/`pdf`)، `pages` (هر صفحه با `lines` که هر خط

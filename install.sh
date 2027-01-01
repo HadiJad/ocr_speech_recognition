@@ -14,7 +14,7 @@
 #   ./install.sh --no-models    # skip downloading speech models (install later
 #                               # from the Settings page or with fetch_model)
 #   ./install.sh --all-models   # download every speech model in the catalog
-#   ./install.sh --port 8000    # port written to .env for the service
+#   ./install.sh --port 8004    # port written to .env for the service
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -104,9 +104,9 @@ PY
 DJANGO_SECRET_KEY=$SECRET
 DJANGO_DEBUG=0
 DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,[::1],0.0.0.0
-DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:8004,http://127.0.0.1:8004
 HOST=0.0.0.0
-PORT=${PORT_OPT:-8000}
+PORT=${PORT_OPT:-8004}
 DJANGO_TIME_ZONE=Asia/Tehran
 EOF
   echo "Created .env (edit it to change host/port or allowed hosts)."
@@ -208,7 +208,7 @@ fi
 # 7) Summary
 # ---------------------------------------------------------------------------
 HOST_SHOW="${HOST:-0.0.0.0}"
-PORT_SHOW="${PORT:-8000}"
+PORT_SHOW="${PORT:-8004}"
 log "Installation complete"
 cat <<EOF
   URL:      http://${HOST_SHOW}:${PORT_SHOW}/
