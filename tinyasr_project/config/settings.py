@@ -19,6 +19,12 @@ ALLOWED_HOSTS = [
     for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1],0.0.0.0").split(",")
     if h.strip()
 ]
+# Always accept requests addressed by the server's public/private IP or domain
+# (e.g. http://73.32.43.187:8004 on a VPS). Older .env files generated before
+# the installer auto-detected hosts only listed localhost; without "*" Django
+# answers "Bad Request (400)" / DisallowedHost when the site is opened by IP.
+if "*" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append("*")
 CSRF_TRUSTED_ORIGINS = [
     o.strip()
     for o in os.environ.get(
