@@ -27,9 +27,10 @@ cd /path/to/tinyASR
 ./install.sh                # یا ./install.sh --no-models / --all-models / --port 8000
 ```
 
-`install.sh` این کارها را انجام می‌دهد: ساخت `.venv` و نصب وابستگی‌ها، ساخت `libtinyasr.so`،
-مایگریشن دیتابیس، ساخت کاربر ادمین پیش‌فرض (`admin` / `admin123`)، دانلود مدل‌های پیش‌فرض گفتار و
-مدل خط‌خوان، ایجاد فایل `.env` (کلید مخفی، هاست/پورت) و در صورت `--systemd` نوشتن
+`install.sh` این کارها را انجام می‌دهد: ساخت `.venv` و نصب وابستگی‌ها، **نصب خودکار پیش‌نیازهای ساخت در صورت نبودن**
+(ابزار `uv`، کامپایلر C مثل `gcc`/`build-essential` از طریق apt/dnf/yum/apk و زنجیرهٔ ابزار Rust با `rustup` به‌صورت
+کاربرمحلی بدون نیاز به sudo)، ساخت `libtinyasr.so`، مایگریشن دیتابیس، ساخت کاربر ادمین پیش‌فرض (`admin` / `admin123`)،
+دانلود مدل‌های پیش‌فرض گفتار و مدل خط‌خوان، ایجاد فایل `.env` (کلید مخفی، هاست/پورت) و در صورت `--systemd` نوشتن
 `/etc/systemd/system/tinyasr.service` با `Restart=always` و `systemctl enable --now` تا پس از هر ری‌ستارت
 سرور خودکار بالا بیاید.
 
@@ -395,6 +396,7 @@ KHATKHAN_TEST_SAMPLE=/path/to/scan.png .venv/bin/python tinyasr_project/manage.p
 - **RAM:** هر مدل بارگذاری‌شده حدود ۱۲۰ مگابایت RAM می‌گیرد؛ به‌صورت پیش‌فرض حداکثر ۲ مدل کش می‌شود (`TINYASR_MODEL_CACHE_SIZE`).
 - **فایل‌های خیلی طولانی:** رونویسی جریانی است و RAM صوتی ثابت می‌ماند؛ زمان پردازش ≈ مدت صوت ÷ سرعت (روی این CPU حدود ۱۵–۳۰ برابر سریع‌تر از زمان واقعی).
 - **ورود / رمز ادمین:** کاربر پیش‌فرض `admin` / `admin123` است (از migration 0002 و `manage.py ensure_admin`). برای تغییر رمز: `.venv/bin/python tinyasr_project/manage.py ensure_admin --reset-password --password 'رمزجدید'` یا از `/admin/` اقدام کنید. کاربران دیگر را ادمین در `/admin/` می‌سازد.
+- **نبودن Rust یا gcc هنگام نصب:** `install.sh` و `scripts/build_lib.sh` خودشان Rust را با rustup در `~/.cargo` و کامپایلر C را (در صورت دسترسی root/sudo و وجود apt/dnf/yum/apk) نصب می‌کنند؛ اجرای دستی `source $HOME/.cargo/env` فقط وقتی لازم است که بخواهید `cargo` را مستقیم در ترمینال صدا بزنید. اگر بدون root/sudo و بدون gcc هستید، ابتدا `apt-get install -y build-essential` (با root) یا نصب `zig` را انجام دهید.
 - **سرویس systemd:** اگر پس از ری‌ستارت بالا نیامد: `systemctl status tinyasr` و `journalctl -u tinyasr -n 50`؛ مسیر پروژه در `/etc/systemd/system/tinyasr.service` (فیلد `WorkingDirectory`) باید همان مسیر واقعی باشد و اگر پروژه را جابه‌جا کردید دوباره `sudo ./install.sh --systemd` را اجرا کنید.
 - **زبان رابط:** با انتخابگر زبان در هدر (فارسی / English / Deutsch / Русский) عوض می‌شود و در کوکی ذخیره می‌شود؛ حالت روشن/تاریک هم در `localStorage` مرورگر نگه داشته می‌شود.
 - **خارج از حالت DEBUG:** برای استقرار واقعی `DJANGO_DEBUG=0`، `DJANGO_SECRET_KEY` و `DJANGO_ALLOWED_HOSTS` را تنظیم کنید، `collectstatic` بگیرید و فایل‌های `staticfiles/` و `data/uploads/` (media) را با وب‌سرور سرو کنید.

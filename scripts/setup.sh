@@ -5,15 +5,25 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
+# shellcheck source=prereqs.sh
+. "$ROOT/scripts/prereqs.sh"
+
+# 0) Build prerequisites: uv (optional), C linker and Rust (auto-installed) ---
+ensure_uv || echo "WARNING: uv not available; falling back to python3 -m venv + pip."
+ensure_cc || true
+ensure_rust || true
 
 # 1) Python virtualenv -------------------------------------------------------
 if [ ! -x "$ROOT/.venv/bin/python" ]; then
   echo ">> Creating Python virtualenv..."
   if command -v uv >/dev/null 2>&1; then
-    uv venv --python 3.12 "$ROOT/.venv"
+    uv venv --python 3.12 "$ROOT/.venv" || uv venv --python python3 "$ROOT/.venv"
   else
-    python3 -m venv "$ROOT/.venv"
+    if ! python3 -m venv "$ROOT/.venv" 2>/dev/null; then
+      echo ">> python3 -m venv failed; trying to install python3-venv..."
+      pkg_install python3-venv >/dev/null 2>&1 || true
+      python3 -m venv "$ROOT/.venv"
+    fi
   fi
 fi
 

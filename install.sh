@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # One-shot installer for tinyASR (speech transcription + Persian OCR).
 #
-# It creates the Python virtualenv, installs dependencies, builds the native
-# tinyasr library (if Rust is available), prepares the database, creates the
+# It creates the Python virtualenv, installs dependencies, installs missing
+# build tools automatically (uv, gcc/build-essential, Rust via rustup),
+# builds the native tinyasr library, prepares the database, creates the
 # default admin user (admin / admin123), downloads the default speech models
 # and the Khatkhan OCR model.
 #
@@ -42,14 +43,33 @@ done
 
 log() { echo; echo "==> $*"; }
 
+# shellcheck source=scripts/prereqs.sh
+. "$ROOT/scripts/prereqs.sh"
+
 # ---------------------------------------------------------------------------
-# 1) Prerequisites
+# 1) Prerequisites (Python, uv, a C linker and Rust are installed if missing)
 # ---------------------------------------------------------------------------
+if ! command -v python3 >/dev/null 2>&1; then
+  echo ">> python3 not found; installing it..."
+  pkg_install python3 python3-venv >/dev/null 2>&1 || pkg_install python3 || true
+fi
 if ! command -v python3 >/dev/null 2>&1; then
   echo "ERROR: python3 is required (recommended: Python 3.12)." >&2
   exit 1
 fi
 log "Python: $(python3 --version)"
+
+log "Checking build prerequisites (uv, C linker, Rust)"
+ensure_uv || echo "WARNING: uv not available; falling back to python3 -m venv + pip."
+if ! ensure_cc; then
+  echo "ERROR: a C compiler (gcc) is required to build libtinyasr.so." >&2
+  exit 1
+fi
+if ! ensure_rust; then
+  echo "ERROR: Rust is required to build libtinyasr.so." >&2
+  exit 1
+fi
+log "Rust: $(cargo --version 2>/dev/null || echo unknown)"
 
 # ---------------------------------------------------------------------------
 # 2) Virtualenv, dependencies, native library, database, OCR model

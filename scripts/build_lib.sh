@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Build the native tinyasr library (libtinyasr.so + libtinyasr.a) from upstream/.
 # The Django app loads upstream/target/release/libtinyasr.so through ctypes.
+# Missing Rust (rustup) and a C compiler (gcc/build-essential) are installed
+# automatically when possible.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
+# shellcheck source=prereqs.sh
+. "$ROOT/scripts/prereqs.sh"
 
-if ! command -v cargo >/dev/null 2>&1; then
-  echo "ERROR: cargo not found. Install Rust first: https://rustup.rs" >&2
-  exit 1
-fi
+ensure_cc
+ensure_rust
 
 cd "$ROOT/upstream"
 
