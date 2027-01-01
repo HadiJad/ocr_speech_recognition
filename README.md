@@ -5,6 +5,8 @@
 [خط‌خوان (Khatkhan)](https://github.com/RezaRoustaei/khatkhan).
 همه‌چیز به‌صورت کاملاً محلی (روی CPU همین دستگاه، بدون ارسال داده به اینترنت) انجام می‌شود.
 
+**مخزن پروژه:** <https://github.com/HadiJad/ocr_speech_recognition>
+
 - کتابخانهٔ بومی Rust (`upstream/`) ساخته شده و به‌صورت `libtinyasr.so` در دسترس است.
 - چهار مدل گفتار پرکاربرد (`fa`, `en-fa`, `fr-de`, `en-ru-uk`) به‌همراه فایل‌های پایه (Silero VAD، tinypar، tinylid) در `models/` نصب‌اند؛ **بقیهٔ مدل‌های زبانی از صفحهٔ «تنظیمات» (`/settings/`) یا «مدل‌ها»** با یک کلیک دانلود و نصب می‌شوند (کاتالوگ کامل ۳۸ مدل/۷۵ زبان حفظ شده است).
 - سورس کامل Khatkhan (کد پایتون، مجوز Apache-2.0) در `khatkhan/` قرار دارد و مدل `khatkhan-k8` (حدود ۲۹ مگابایت، شامل مدل نستعلیق، خوانندهٔ اعداد و فونت‌ها) در `models/khatkhan/` نصب است.
