@@ -1,0 +1,7 @@
+Django>=6.0,<7
+imageio-ffmpeg>=0.5
+# OCR (خط‌خوان): the engine is vendored in ./khatkhan and installed by scripts/setup.sh:
+#   uv pip install "./khatkhan[convert]"
+# It pulls numpy, opencv-python-headless, onnxruntime, pyclipper, shapely, pyyaml,
+# pypdfium2, uharfbuzz and fonttools. The khatkhan-k8 model is fetched by
+# `manage.py fetch_khatkhan` into models/khatkhan (about 29 MB).

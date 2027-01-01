@@ -1,0 +1,472 @@
+{
+ "fa": {
+  "en": "Persian",
+  "de": "Persisch",
+  "ru": "персидский"
+ },
+ "en": {
+  "en": "English",
+  "de": "Englisch",
+  "ru": "английский"
+ },
+ "es": {
+  "en": "Spanish",
+  "de": "Spanisch",
+  "ru": "испанский"
+ },
+ "it": {
+  "en": "Italian",
+  "de": "Italienisch",
+  "ru": "итальянский"
+ },
+ "pt": {
+  "en": "Portuguese",
+  "de": "Portugiesisch",
+  "ru": "португальский"
+ },
+ "ru": {
+  "en": "Russian",
+  "de": "Russisch",
+  "ru": "русский"
+ },
+ "uk": {
+  "en": "Ukrainian",
+  "de": "Ukrainisch",
+  "ru": "украинский"
+ },
+ "km": {
+  "en": "Khmer",
+  "de": "Khmer",
+  "ru": "кхмерский"
+ },
+ "ar": {
+  "en": "Arabic",
+  "de": "Arabisch",
+  "ru": "арабский"
+ },
+ "ar-EG": {
+  "en": "Arabic (Egypt)",
+  "de": "Arabisch (Ägypten)",
+  "ru": "арабский (Египет)"
+ },
+ "ar-Levantine": {
+  "en": "Arabic (Levantine)",
+  "de": "Arabisch (Levantine)",
+  "ru": "арабский (Levantine)"
+ },
+ "ar-Gulf": {
+  "en": "Arabic (Gulf)",
+  "de": "Arabisch (Gulf)",
+  "ru": "арабский (Gulf)"
+ },
+ "ar-IQ": {
+  "en": "Arabic (Iraq)",
+  "de": "Arabisch (Irak)",
+  "ru": "арабский (Ирак)"
+ },
+ "ar-MA": {
+  "en": "Arabic (Morocco)",
+  "de": "Arabisch (Marokko)",
+  "ru": "арабский (Марокко)"
+ },
+ "ar-DZ": {
+  "en": "Arabic (Algeria)",
+  "de": "Arabisch (Algerien)",
+  "ru": "арабский (Алжир)"
+ },
+ "ar-TN": {
+  "en": "Arabic (Tunisia)",
+  "de": "Arabisch (Tunesien)",
+  "ru": "арабский (Тунис)"
+ },
+ "ar-LY": {
+  "en": "Arabic (Libya)",
+  "de": "Arabisch (Libyen)",
+  "ru": "арабский (Ливия)"
+ },
+ "ar-SD": {
+  "en": "Arabic (Sudan)",
+  "de": "Arabisch (Sudan)",
+  "ru": "арабский (Судан)"
+ },
+ "ar-YE": {
+  "en": "Arabic (Yemen)",
+  "de": "Arabisch (Jemen)",
+  "ru": "арабский (Йемен)"
+ },
+ "ar-MR": {
+  "en": "Arabic (Mauritania)",
+  "de": "Arabisch (Mauretanien)",
+  "ru": "арабский (Мавритания)"
+ },
+ "fr": {
+  "en": "French",
+  "de": "Französisch",
+  "ru": "французский"
+ },
+ "de": {
+  "en": "German",
+  "de": "Deutsch",
+  "ru": "немецкий"
+ },
+ "zh-Hans": {
+  "en": "Chinese (Simplified)",
+  "de": "Chinesisch (Vereinfacht)",
+  "ru": "китайский (упрощенная)"
+ },
+ "zh-Hant": {
+  "en": "Chinese (Traditional)",
+  "de": "Chinesisch (Traditionell)",
+  "ru": "китайский (традиционная)"
+ },
+ "ja": {
+  "en": "Japanese",
+  "de": "Japanisch",
+  "ru": "японский"
+ },
+ "ja-Hira": {
+  "en": "Japanese (Hiragana)",
+  "de": "Japanisch (Hiragana)",
+  "ru": "японский (хирагана)"
+ },
+ "ja-Kana": {
+  "en": "Japanese (Katakana)",
+  "de": "Japanisch (Katakana)",
+  "ru": "японский (катакана)"
+ },
+ "ko": {
+  "en": "Korean",
+  "de": "Koreanisch",
+  "ru": "корейский"
+ },
+ "tr": {
+  "en": "Turkish",
+  "de": "Türkisch",
+  "ru": "турецкий"
+ },
+ "az": {
+  "en": "Azerbaijani",
+  "de": "Aserbaidschanisch",
+  "ru": "азербайджанский"
+ },
+ "hi": {
+  "en": "Hindi",
+  "de": "Hindi",
+  "ru": "хинди"
+ },
+ "hi-Deva": {
+  "en": "Hindi (Devanagari)",
+  "de": "Hindi (Devanagari)",
+  "ru": "хинди (деванагари)"
+ },
+ "mr": {
+  "en": "Marathi",
+  "de": "Marathi",
+  "ru": "маратхи"
+ },
+ "mr-Deva": {
+  "en": "Marathi (Devanagari)",
+  "de": "Marathi (Devanagari)",
+  "ru": "маратхи (деванагари)"
+ },
+ "ur": {
+  "en": "Urdu",
+  "de": "Urdu",
+  "ru": "урду"
+ },
+ "bn": {
+  "en": "Bangla",
+  "de": "Bengalisch",
+  "ru": "бенгальский"
+ },
+ "el": {
+  "en": "Greek",
+  "de": "Griechisch",
+  "ru": "греческий"
+ },
+ "he": {
+  "en": "Hebrew",
+  "de": "Hebräisch",
+  "ru": "иврит"
+ },
+ "vi": {
+  "en": "Vietnamese",
+  "de": "Vietnamesisch",
+  "ru": "вьетнамский"
+ },
+ "id": {
+  "en": "Indonesian",
+  "de": "Indonesisch",
+  "ru": "индонезийский"
+ },
+ "ms": {
+  "en": "Malay",
+  "de": "Malaiisch",
+  "ru": "малайский"
+ },
+ "pl": {
+  "en": "Polish",
+  "de": "Polnisch",
+  "ru": "польский"
+ },
+ "cs": {
+  "en": "Czech",
+  "de": "Tschechisch",
+  "ru": "чешский"
+ },
+ "sk": {
+  "en": "Slovak",
+  "de": "Slowakisch",
+  "ru": "словацкий"
+ },
+ "ro": {
+  "en": "Romanian",
+  "de": "Rumänisch",
+  "ru": "румынский"
+ },
+ "sq": {
+  "en": "Albanian",
+  "de": "Albanisch",
+  "ru": "албанский"
+ },
+ "hu": {
+  "en": "Hungarian",
+  "de": "Ungarisch",
+  "ru": "венгерский"
+ },
+ "fi": {
+  "en": "Finnish",
+  "de": "Finnisch",
+  "ru": "финский"
+ },
+ "et": {
+  "en": "Estonian",
+  "de": "Estnisch",
+  "ru": "эстонский"
+ },
+ "nl": {
+  "en": "Dutch",
+  "de": "Niederländisch",
+  "ru": "нидерландский"
+ },
+ "sv": {
+  "en": "Swedish",
+  "de": "Schwedisch",
+  "ru": "шведский"
+ },
+ "no-Bokmål": {
+  "en": "Norwegian (Bokmål)",
+  "de": "Norwegisch (Bokmål)",
+  "ru": "норвежский (Bokmål)"
+ },
+ "no-Nynorsk": {
+  "en": "Norwegian (Nynorsk)",
+  "de": "Norwegisch (Nynorsk)",
+  "ru": "норвежский (Nynorsk)"
+ },
+ "da": {
+  "en": "Danish",
+  "de": "Dänisch",
+  "ru": "датский"
+ },
+ "is": {
+  "en": "Icelandic",
+  "de": "Isländisch",
+  "ru": "исландский"
+ },
+ "af": {
+  "en": "Afrikaans",
+  "de": "Afrikaans",
+  "ru": "африкаанс"
+ },
+ "bg": {
+  "en": "Bulgarian",
+  "de": "Bulgarisch",
+  "ru": "болгарский"
+ },
+ "sr": {
+  "en": "Serbian",
+  "de": "Serbisch",
+  "ru": "сербский"
+ },
+ "sr_latn": {
+  "en": "sr_latn",
+  "de": "sr_latn",
+  "ru": "sr_latn"
+ },
+ "hr": {
+  "en": "Croatian",
+  "de": "Kroatisch",
+  "ru": "хорватский"
+ },
+ "bs": {
+  "en": "Bosnian",
+  "de": "Bosnisch",
+  "ru": "боснийский"
+ },
+ "sl": {
+  "en": "Slovenian",
+  "de": "Slowenisch",
+  "ru": "словенский"
+ },
+ "mk": {
+  "en": "Macedonian",
+  "de": "Mazedonisch",
+  "ru": "македонский"
+ },
+ "ka": {
+  "en": "Georgian",
+  "de": "Georgisch",
+  "ru": "грузинский"
+ },
+ "hy": {
+  "en": "Armenian",
+  "de": "Armenisch",
+  "ru": "армянский"
+ },
+ "kk": {
+  "en": "Kazakh",
+  "de": "Kasachisch",
+  "ru": "казахский"
+ },
+ "ky": {
+  "en": "Kyrgyz",
+  "de": "Kirgisisch",
+  "ru": "киргизский"
+ },
+ "lt": {
+  "en": "Lithuanian",
+  "de": "Litauisch",
+  "ru": "литовский"
+ },
+ "lv": {
+  "en": "Latvian",
+  "de": "Lettisch",
+  "ru": "латышский"
+ },
+ "uz-Latn": {
+  "en": "Uzbek (Latin)",
+  "de": "Usbekisch (Lateinisch)",
+  "ru": "узбекский (латиница)"
+ },
+ "uz-Latin-Russian": {
+  "en": "Uzbek (Latin-Russian)",
+  "de": "Usbekisch (Latin-Russian)",
+  "ru": "узбекский (Latin-Russian)"
+ },
+ "uz-Cyrl": {
+  "en": "Uzbek (Cyrillic)",
+  "de": "Usbekisch (Kyrillisch)",
+  "ru": "узбекский (кириллица)"
+ },
+ "ku-Kurmanji": {
+  "en": "Kurdish (Kurmanji)",
+  "de": "Kurdisch (Kurmanji)",
+  "ru": "курдский (Kurmanji)"
+ },
+ "ku-Sorani": {
+  "en": "Kurdish (Sorani)",
+  "de": "Kurdisch (Sorani)",
+  "ru": "курдский (Sorani)"
+ },
+ "tg": {
+  "en": "Tajik",
+  "de": "Tadschikisch",
+  "ru": "таджикский"
+ },
+ "tk": {
+  "en": "Turkmen",
+  "de": "Turkmenisch",
+  "ru": "туркменский"
+ },
+ "mn": {
+  "en": "Mongolian",
+  "de": "Mongolisch",
+  "ru": "монгольский"
+ },
+ "my": {
+  "en": "Burmese",
+  "de": "Birmanisch",
+  "ru": "бирманский"
+ },
+ "am": {
+  "en": "Amharic",
+  "de": "Amharisch",
+  "ru": "амхарский"
+ },
+ "be": {
+  "en": "Belarusian",
+  "de": "Belarussisch",
+  "ru": "белорусский"
+ },
+ "ta": {
+  "en": "Tamil",
+  "de": "Tamil",
+  "ru": "тамильский"
+ },
+ "te": {
+  "en": "Telugu",
+  "de": "Telugu",
+  "ru": "телугу"
+ },
+ "kn": {
+  "en": "Kannada",
+  "de": "Kannada",
+  "ru": "каннада"
+ },
+ "ml": {
+  "en": "Malayalam",
+  "de": "Malayalam",
+  "ru": "малаялам"
+ },
+ "gu": {
+  "en": "Gujarati",
+  "de": "Gujarati",
+  "ru": "гуджарати"
+ },
+ "pa": {
+  "en": "Punjabi",
+  "de": "Punjabi",
+  "ru": "панджаби"
+ },
+ "si": {
+  "en": "Sinhala",
+  "de": "Singhalesisch",
+  "ru": "сингальский"
+ },
+ "or": {
+  "en": "Odia",
+  "de": "Oriya",
+  "ru": "ория"
+ },
+ "as": {
+  "en": "Assamese",
+  "de": "Assamesisch",
+  "ru": "ассамский"
+ },
+ "th": {
+  "en": "Thai",
+  "de": "Thailändisch",
+  "ru": "тайский"
+ },
+ "lo": {
+  "en": "Lao",
+  "de": "Laotisch",
+  "ru": "лаосский"
+ },
+ "tt": {
+  "en": "Tatar",
+  "de": "Tatarisch",
+  "ru": "татарский"
+ },
+ "ba": {
+  "en": "Bashkir",
+  "de": "Baschkirisch",
+  "ru": "башкирский"
+ },
+ "yue": {
+  "en": "Cantonese",
+  "de": "Kantonesisch",
+  "ru": "кантонский"
+ }
+}

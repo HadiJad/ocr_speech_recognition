@@ -1,0 +1,73 @@
+{% extends "asr/base.html" %}
+{% load asr_extras i18n_tags %}
+{% block title %}{% t "تاریخچهٔ رونویسی‌ها" %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% t "تاریخچهٔ رونویسی‌ها" %}</h1>
+    <p class="hint">{% t "همهٔ فایل‌های رونویسی‌شده روی همین دستگاه ذخیره شده‌اند" %} ({{ page_obj.paginator.count|fa_digits }} {% t "مورد" %}).</p>
+  </div>
+  <a class="btn primary" href="{% url 'asr:index' %}">{% t "رونویسی جدید" %}</a>
+</div>
+
+{% if transcriptions %}
+<div class="history-list">
+  {% for t in transcriptions %}
+  <article class="card history-item {% if t.status == 'error' %}is-error{% endif %}">
+    <div class="history-main">
+      <div class="history-top">
+        <a class="history-title" href="{% url 'asr:detail' t.pk %}">
+          {% if t.text %}{{ t.text|truncatechars:120 }}{% else %}{{ t.original_name|default:"(بدون متن)"|tr }}{% endif %}
+        </a>
+        {% if t.status == "done" %}
+          <span class="badge ok">{% t "انجام شد" %}</span>
+        {% elif t.status == "error" %}
+          <span class="badge err">{% t "خطا" %}</span>
+        {% else %}
+          <span class="badge">{{ t.get_status_display|tr }}</span>
+        {% endif %}
+      </div>
+      <div class="history-meta">
+        <span>{{ t.created_at|date:"Y/m/d H:i"|fa_digits }}</span>
+        <span>{{ t.language|lang_label }}</span>
+        {% if t.model_id != "auto" %}<span>{% t "مدل:" %} {{ t.model_id|model_label }}</span>{% endif %}
+        <span>{% t "مدت:" %} {{ t.duration|duration_fa }}</span>
+        {% if t.speed %}<span>{% t "سرعت:" %} {{ t.speed|floatformat:1|fa_digits }}×</span>{% endif %}
+        <span>{% t "فایل:" %} {{ t.original_name|truncatechars:36 }}</span>
+      </div>
+      {% if t.status == "error" and t.error %}
+        <p class="history-error">{{ t.error }}</p>
+      {% endif %}
+    </div>
+    <div class="history-actions">
+      <a class="btn soft sm" href="{% url 'asr:detail' t.pk %}">{% t "مشاهده" %}</a>
+      <a class="btn soft sm" href="{% url 'asr:api_txt' t.pk %}">TXT</a>
+      {% if t.status == "done" %}<a class="btn soft sm" href="{% url 'asr:api_srt' t.pk %}">SRT</a>{% endif %}
+      <form method="post" action="{% url 'asr:delete' t.pk %}" data-confirm="{% t "این رونویسی و فایل صوتی آن برای همیشه حذف شود؟" %}">
+        {% csrf_token %}
+        <button type="submit" class="btn danger sm">{% t "حذف" %}</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="pagination" aria-label="{% t "صفحه‌بندی" %}">
+  {% if page_obj.has_previous %}
+    <a class="btn soft sm" href="?page={{ page_obj.previous_page_number }}">{% t "صفحهٔ قبل" %}</a>
+  {% endif %}
+  <span class="hint">{% t "صفحهٔ {n} از {total}" n=page_obj.number|fa_digits total=page_obj.paginator.num_pages|fa_digits %}</span>
+  {% if page_obj.has_next %}
+    <a class="btn soft sm" href="?page={{ page_obj.next_page_number }}">{% t "صفحهٔ بعد" %}</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="card empty-card">
+  <p>{% t "هنوز هیچ رونویسی‌ای ثبت نشده است." %}</p>
+  <a class="btn primary" href="{% url 'asr:index' %}">{% t "اولین فایل را رونویسی کنید" %}</a>
+</div>
+{% endif %}
+{% endblock %}

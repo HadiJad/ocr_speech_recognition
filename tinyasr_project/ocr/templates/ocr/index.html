@@ -1,0 +1,159 @@
+{% extends "asr/base.html" %}
+{% load static asr_extras ocr_extras i18n_tags %}
+{% block title %}{% t "خط‌خوان — تشخیص متن فارسی" %}{% endblock %}
+{% block extra_head %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="stylesheet" href="{% static 'ocr/ocr.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{% t "خط‌خوان —" %} <span>{% t "تشخیص متن چاپی فارسی" %}</span> {% t "از تصویر و اسکن" %}</h1>
+  <p>{% t "عکس، اسکن یا PDF را بگذارید تا متن فارسی آن را روی همین دستگاه بخواند؛ بدون اینترنت و بدون ارسال فایل به بیرون، با علامت‌گذاری کلمات نامطمئن." %}</p>
+</section>
+
+<section class="card input-card" id="ocr-input-card"
+         data-available="{{ ocr.available|yesno:'1,0' }}"
+         data-nastaliq="{{ ocr.nastaliq_available|yesno:'1,0' }}"
+         data-docx="{{ ocr.docx_available|yesno:'1,0' }}"
+         data-max-upload-mb="{{ ocr.max_upload_mb }}"
+         aria-label="{% t "ورودی خط‌خوان" %}">
+  <div class="capture-grid">
+    <div class="dropzone" id="ocr-dropzone" tabindex="0" role="button" aria-label="{% t "انتخاب یا رها کردن تصویر یا PDF" %}">
+      <input type="file" id="ocr-file-input" hidden
+             accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,image/*,application/pdf">
+      <div class="dz-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h4l2 2.5h5A2.5 2.5 0 0 1 20 10v6.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/>
+          <path d="M8 13h8M8 16h5"/>
+        </svg>
+      </div>
+      <p class="dz-title">{% t "تصویر یا PDF را اینجا رها کنید" %}</p>
+      <p class="dz-sub">{% t "یا برای انتخاب کلیک کنید — PNG، JPG، WEBP، BMP، TIFF یا PDF چندصفحه‌ای" %}</p>
+      <div class="file-chip hidden" id="ocr-file-chip">
+        <span class="file-ic" aria-hidden="true">▤</span>
+        <span class="file-meta">
+          <strong id="ocr-file-name"></strong>
+          <small id="ocr-file-size"></small>
+        </span>
+        <button type="button" class="chip-x" id="ocr-file-clear" title="{% t "حذف فایل" %}" aria-label="{% t "حذف فایل" %}">×</button>
+      </div>
+    </div>
+
+    <aside class="ocr-info-panel" aria-label="{% t "وضعیت موتور خط‌خوان" %}">
+      {% if ocr.available %}
+        <span class="badge ok">{% t "موتور خط‌خوان آماده است" %}</span>
+        <strong class="ocr-info-title">{{ ocr.release_name }}</strong>
+        <ul class="ocr-info-list">
+          <li>{% t "خواندن روی CPU، حدود ۱ ثانیه برای هر صفحه" %}</li>
+          <li>{% t "PDF چندصفحه‌ای با محدودهٔ صفحات" %}</li>
+          <li>{% t "خروجی متن TXT و فایل Word (DOCX)" %}</li>
+          <li>{% t "علامت‌گذاری خطوط و کلمات نامطمئن" %}</li>
+        </ul>
+      {% else %}
+        <span class="badge err">{% t "مدل خط‌خوان نصب نیست" %}</span>
+        <p class="hint">{% t "برای نصب مدل، این دستور را در ترمینال اجرا کنید:" %}</p>
+        <code class="ocr-install-code" dir="ltr">.venv/bin/python tinyasr_project/manage.py fetch_khatkhan</code>
+      {% endif %}
+    </aside>
+  </div>
+
+  {% if install_hint and not ocr.available %}
+    <div class="alert ocr-inline-alert" role="alert">{{ install_hint|linebreaksbr }}</div>
+  {% endif %}
+
+  <div class="ocr-options">
+    <label class="ocr-switch">
+      <input type="checkbox" id="ocr-nastaliq" {% if not ocr.nastaliq_available %}disabled{% endif %}>
+      <span class="ocr-switch-ui" aria-hidden="true"></span>
+      <span class="ocr-switch-text">
+        <strong>{% t "خواندن خط نستعلیق" %}</strong>
+        <small>{% if ocr.nastaliq_available %}{% t "استفاده از مدل مخصوص نستعلیق؛ خطوط نستعلیق همیشه نامطمئن علامت می‌خورند" %}{% else %}{% t "مدل نستعلیق نصب نیست" %}{% endif %}</small>
+      </span>
+    </label>
+    <label class="ocr-switch">
+      <input type="checkbox" id="ocr-as-printed">
+      <span class="ocr-switch-ui" aria-hidden="true"></span>
+      <span class="ocr-switch-text">
+        <strong>{% t "نمایش شکل چاپی (ک/گ)" %}</strong>
+        <small>{% t "متن چاپی اصلی حفظ شود و صورت پیشنهادی خط‌خوان جداگانه نشان داده شود" %}</small>
+      </span>
+    </label>
+    <label class="field ocr-pages-field">
+      <span>{% t "محدودهٔ صفحات PDF (اختیاری)" %}</span>
+      <input id="ocr-pages" type="text" maxlength="120" autocomplete="off"
+             placeholder="{% t "مثلاً 1-3,5 — خالی یعنی همهٔ صفحات" %}">
+    </label>
+  </div>
+
+  <div class="actions">
+    <button type="button" id="ocr-submit-btn" class="btn primary" disabled>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M7 12h10M7 9h10M7 15h6"/>
+      </svg>
+      {% t "تشخیص متن (OCR)" %}
+    </button>
+    <span class="hint" id="ocr-hint">{% if ocr.available %}{% t "فایل تصویر یا PDF انتخاب کنید." %}{% else %}{% t "موتور خط‌خوان در دسترس نیست." %}{% endif %}</span>
+  </div>
+</section>
+
+<div id="ocr-alert" class="alert hidden" role="alert"></div>
+
+<section class="card status-card hidden" id="ocr-status-card" aria-live="polite">
+  <div class="spinner" aria-hidden="true"></div>
+  <div>
+    <strong id="ocr-status-title">{% t "در حال خواندن متن…" %}</strong>
+    <p class="hint">
+      {% t "صفحه‌ها یکی‌یکی خوانده می‌شوند؛ زمان سپری‌شده:" %}
+      <span id="ocr-status-elapsed">۰</span> {% t "ثانیه" %}
+    </p>
+  </div>
+</section>
+
+<section class="card result-card hidden" id="ocr-result-card" aria-live="polite">
+  <div class="result-head">
+    <h2>{% t "متن تشخیص‌داده‌شده" %}</h2>
+    <div class="chips" id="ocr-result-meta"></div>
+  </div>
+  <p class="hint ocr-legend">
+    {% t "کلمه یا عدد نامطمئن با" %} <span class="ocr-unsure-sample">{% t "پس‌زمینهٔ زرد" %}</span> {% t "مشخص می‌شود و نشانهٔ «؟» کنار خط یعنی خواننده به کل آن خط مطمئن نیست." %}
+    {% t "این علامت‌ها در خروجی متنی به شکل" %} <code>⟦...⟧</code> {% t "و" %} <code>? </code> {% t "حفظ می‌شوند." %}
+  </p>
+  <div class="ocr-page-tabs hidden" id="ocr-page-tabs" role="tablist" aria-label="{% t "صفحه‌ها" %}"></div>
+  <div class="ocr-lines" id="ocr-result-lines" dir="rtl"></div>
+  <div class="result-actions">
+    <button type="button" class="btn soft" id="ocr-copy-btn">{% t "کپی متن" %}</button>
+    <a class="btn soft" id="ocr-txt-link" href="#" download>{% t "دانلود TXT" %}</a>
+    <a class="btn soft" id="ocr-docx-link" href="#" download>{% t "دانلود Word (DOCX)" %}</a>
+    <a class="btn ghost" id="ocr-detail-link" href="#">{% t "صفحهٔ جزئیات" %}</a>
+  </div>
+</section>
+
+<section class="recent-section" id="ocr-recent-section">
+  <div class="section-head">
+    <h2>{% t "اسناد اخیر خط‌خوان" %}</h2>
+    <a href="{% url 'ocr:history' %}">{% t "همهٔ اسناد ←" %}</a>
+  </div>
+  <div class="recent-list" id="ocr-recent-list">
+    {% for d in recent %}
+      <a class="recent-item" href="{% url 'ocr:detail' d.pk %}">
+        <span class="recent-ic" aria-hidden="true">📄</span>
+        <span class="recent-body">
+          <strong class="recent-text">{% if d.text %}{{ d.text|truncatechars:90 }}{% else %}{% t "(بدون متن)" %}{% endif %}</strong>
+          <small>
+            {{ d.get_kind_display|tr }} ·
+            {% if d.status == "error" %}{% t "خطا" %}{% else %}{{ d.processed_pages|fa_digits }} {% t "صفحه" %} · {{ d.lines_count|fa_digits }} {% t "خط" %}{% endif %} ·
+            {{ d.created_at|date:"Y/m/d H:i"|fa_digits }}
+          </small>
+        </span>
+      </a>
+    {% empty %}
+      <p class="empty" id="ocr-recent-empty">{% t "هنوز سندی خوانده نشده است. اولین تصویر یا PDF خود را بگذارید!" %}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'ocr/ocr.js' %}" defer></script>
+{% endblock %}

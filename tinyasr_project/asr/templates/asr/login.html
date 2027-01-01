@@ -1,0 +1,40 @@
+{% extends "asr/base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t "ورود" %}{% endblock %}
+{% block body_class %}login-page{% endblock %}
+
+{% block content %}
+<section class="login-wrap">
+  <div class="card login-card">
+    <div class="login-logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <path d="M4 16h0M9 11v10M14 6v20M19 10v12M24 13v6M28 16h0"/>
+      </svg>
+    </div>
+    <h1>{% t "ورود به TinyASR" %}</h1>
+    <p class="hint login-sub">{% t "برای استفاده از رونویسی گفتار و خط‌خوان وارد حساب کاربری خود شوید." %}</p>
+
+    {% if error %}
+      <div class="alert" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'asr:login' %}" class="login-form" autocomplete="on">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <label class="field">
+        <span>{% t "نام کاربری" %}</span>
+        <input type="text" name="username" value="{{ username }}" autocomplete="username" required autofocus
+               placeholder="{% t "نام کاربری خود را وارد کنید" %}">
+      </label>
+      <label class="field">
+        <span>{% t "رمز عبور" %}</span>
+        <input type="password" name="password" autocomplete="current-password" required
+               placeholder="{% t "رمز عبور خود را وارد کنید" %}">
+      </label>
+      <button type="submit" class="btn primary login-submit">{% t "ورود" %}</button>
+    </form>
+
+    <p class="hint login-help">{% t "حساب‌های کاربری را ادمین در پنل مدیریت می‌سازد." %}</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "asr/base.html" %}
+{% load static asr_extras ocr_extras i18n_tags %}
+{% block title %}{% t "خط‌خوان" %} #{{ d.pk }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'ocr/ocr.css' %}">{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% t "سند خط‌خوان" %} #{{ d.pk|fa_digits }}</h1>
+    <p class="hint">{{ d.created_at|date:"Y/m/d H:i"|fa_digits }} · {{ d.original_name|default:"—" }}</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn soft" href="{% url 'ocr:history' %}">{% t "بازگشت به اسناد" %}</a>
+    <a class="btn primary" href="{% url 'ocr:index' %}">{% t "تشخیص سند جدید" %}</a>
+  </div>
+</div>
+
+{% if d.status == "error" %}
+  <div class="alert" role="alert">{% t "خطا در تشخیص متن:" %} {{ d.error }}</div>
+{% endif %}
+
+<section class="card">
+  <div class="chips detail-chips">
+    <span class="chip">{{ d.get_kind_display|tr }}</span>
+    <span class="chip">{% t "صفحه‌ها:" %} {{ d.processed_pages|fa_digits }}{% if d.page_count > d.processed_pages %} {% t "از" %} {{ d.page_count|fa_digits }}{% endif %}</span>
+    <span class="chip">{% t "خطوط:" %} {{ d.lines_count|fa_digits }}</span>
+    <span class="chip">{% t "خطوط نامطمئن:" %} {{ d.unsure_lines|fa_digits }}</span>
+    <span class="chip">{% t "کلمات نامطمئن:" %} {{ d.unsure_words|fa_digits }}</span>
+    <span class="chip">{% t "زمان پردازش:" %} {{ d.processing_time|floatformat:2|fa_digits }} {% t "ثانیه" %}</span>
+    {% if d.nastaliq %}<span class="chip">{% t "نستعلیق" %}</span>{% endif %}
+    {% if d.as_printed %}<span class="chip">{% t "شکل چاپی (ک/گ)" %}</span>{% endif %}
+    {% if d.pages_spec %}<span class="chip">{% t "صفحات:" %} {{ d.pages_spec }}</span>{% endif %}
+  </div>
+
+  {% if d.status == "done" %}
+    <textarea id="ocr-copy-source" class="sr-only" readonly>{{ d.text }}</textarea>
+    <div class="result-actions ocr-detail-actions">
+      <button type="button" class="btn soft" id="ocr-copy-btn">{% t "کپی متن" %}</button>
+      <a class="btn soft" href="{% url 'ocr:api_txt' d.pk %}" download>{% t "دانلود TXT" %}</a>
+      {% if docx_available %}
+        <a class="btn soft" href="{% url 'ocr:api_docx' d.pk %}" download>{% t "دانلود Word (DOCX)" %}</a>
+      {% endif %}
+      {% if d.file %}<a class="btn ghost" href="{{ d.file.url }}" target="_blank" rel="noopener">{% t "مشاهدهٔ فایل اصلی" %}</a>{% endif %}
+      <form method="post" action="{% url 'ocr:delete' d.pk %}"
+            data-confirm="{% t "این سند و فایل‌های آن برای همیشه حذف شود؟" %}" class="inline-form">
+        {% csrf_token %}
+        <button type="submit" class="btn danger">{% t "حذف سند" %}</button>
+      </form>
+    </div>
+
+    <p class="hint ocr-legend">
+      {% t "کلمه یا عدد نامطمئن با" %} <span class="ocr-unsure-sample">{% t "پس‌زمینهٔ زرد" %}</span> {% t "مشخص می‌شود و نشانهٔ «؟» کنار خط یعنی خواننده به کل آن خط مطمئن نیست." %}
+      {% t "این علامت‌ها در خروجی متنی به شکل" %} <code>⟦...⟧</code> {% t "و" %} <code>? </code> {% t "حفظ می‌شوند." %}
+    </p>
+
+    {% if d.kind == "image" and d.file %}
+      <details class="ocr-source-details">
+        <summary>{% t "نمایش تصویر اصلی" %}</summary>
+        <div class="ocr-source">
+          <img src="{{ d.file.url }}" alt="{% t "پیش‌نمایش" %} {{ d.original_name }}" loading="lazy">
+        </div>
+      </details>
+    {% endif %}
+
+    {% if d.pages %}
+      {% if d.pages|length > 1 %}
+        <div class="ocr-page-tabs" id="ocr-page-tabs" role="tablist" aria-label="{% t "صفحه‌ها" %}">
+          {% for p in d.pages %}
+            <button type="button" class="ocr-page-tab {% if forloop.first %}active{% endif %}"
+                    data-page-index="{{ forloop.counter0 }}" role="tab"
+                    aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+              {% t "صفحهٔ" %} {{ p.page|fa_digits }} <small>{{ p.line_count|fa_digits }} {% t "خط" %}</small>
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% for p in d.pages %}
+        <div class="ocr-page-panel {% if not forloop.first %}hidden{% endif %}"
+             data-page-index="{{ forloop.counter0 }}" dir="rtl">
+          {% for line in p.lines %}
+            <div class="ocr-line {% if not line.sure %}is-unsure{% endif %}">
+              {% if not line.sure %}<span class="ocr-q" title="{% t "خط نامطمئن" %}">؟</span>{% endif %}
+              <div class="ocr-line-body">
+                <span class="ocr-line-text">{{ line.text|ocr_line_html }}</span>
+                {% if line.proposed %}<span class="ocr-proposed">{{ line.proposed }}</span>{% endif %}
+              </div>
+              <span class="ocr-conf" title="{% t "میانگین اطمینان خواننده" %}">{{ line.conf|conf_fa }}</span>
+            </div>
+          {% empty %}
+            <p class="empty">{% t "در این صفحه خطی پیدا نشد." %}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="empty">{% t "متنی برای این سند ثبت نشده است." %}</p>
+    {% endif %}
+  {% else %}
+    <div class="result-actions">
+      {% if d.file %}<a class="btn ghost" href="{{ d.file.url }}" target="_blank" rel="noopener">{% t "مشاهدهٔ فایل اصلی" %}</a>{% endif %}
+      <form method="post" action="{% url 'ocr:delete' d.pk %}"
+            data-confirm="{% t "این سند و فایل‌های آن برای همیشه حذف شود؟" %}" class="inline-form">
+        {% csrf_token %}
+        <button type="submit" class="btn danger">{% t "حذف سند" %}</button>
+      </form>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'ocr/ocr.js' %}" defer></script>
+{% endblock %}

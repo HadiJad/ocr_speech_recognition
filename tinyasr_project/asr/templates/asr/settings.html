@@ -1,0 +1,97 @@
+{% extends "asr/base.html" %}
+{% load static i18n_tags asr_extras %}
+{% block title %}{% t "تنظیمات" %}{% endblock %}
+{% block extra_head %}<meta name="csrf-token" content="{{ csrf_token }}">{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% t "تنظیمات" %}</h1>
+    <p class="hint">
+      {% t "زبان دلخواه خود را برای تشخیص گفتار (Speech Recognition) نصب کنید. این بخش فقط به رونویسی گفتار مربوط است و با خط‌خوان (OCR) کاری ندارد." %}
+    </p>
+  </div>
+  <div class="head-actions">
+    <span class="badge ok">{{ installed_languages|fa_digits }} {% t "زبان نصب‌شده" %}</span>
+    <span class="badge">{{ installed_models|fa_digits }} {% t "مدل نصب‌شده" %}</span>
+  </div>
+</div>
+
+<section class="card">
+  <div class="settings-head">
+    <div>
+      <h2 class="card-title">{% t "نصب زبان گفتار" %}</h2>
+      <p class="hint">
+        {% t "روی دکمهٔ دانلود هر زبان کلیک کنید تا مدل مربوط به‌صورت خودکار دانلود و نصب شود. پس از نصب، همان زبان در صفحهٔ رونویسی گفتار در دسترس خواهد بود." %}
+      </p>
+    </div>
+    <label class="field settings-search">
+      <span class="sr-only">{% t "جست‌وجوی زبان" %}</span>
+      <input type="search" id="language-search" autocomplete="off" placeholder="{% t "جست‌وجوی زبان… (مثلاً فارسی، German، fr)" %}">
+    </label>
+  </div>
+
+  <div class="lang-settings-grid" id="language-grid">
+    {% for lang in languages %}
+    <article class="lang-install-card {% if lang.installed %}installed{% else %}missing{% endif %}"
+             data-id="{{ lang.model_id }}" data-lang="{{ lang.code }}"
+             data-search="{{ lang.code|lower }} {{ lang.label|lower }} {{ lang.model_id|lower }} {{ lang.model_title|lower }}">
+      <div class="lang-card-head">
+        <div class="lang-card-title">
+          <span class="lang-code" dir="ltr">{{ lang.code }}</span>
+          <h3>{{ lang.label }}</h3>
+          {% if lang.primary %}<span class="badge primary-badge">{% t "پیشنهادی" %}</span>{% endif %}
+        </div>
+        {% if lang.installed %}
+          <span class="badge ok">{% t "نصب‌شده" %}</span>
+        {% else %}
+          <span class="badge">{% t "دانلود نشده" %}</span>
+        {% endif %}
+      </div>
+
+      <div class="lang-card-model hint">
+        {% t "مدل:" %} <strong>{{ lang.model_title }}</strong>
+        {% if lang.model_id %}<code dir="ltr">{{ lang.model_id }}.tzf</code>{% endif %}
+        {% if lang.size_mb %}<span>· {{ lang.size_mb|mb_fa }} {% t "مگابایت" %}</span>{% endif %}
+      </div>
+
+      <div class="model-actions">
+        {% if lang.installed %}
+          <span class="hint">{% t "آماده برای رونویسی." %}</span>
+          {% if lang.installed_model_ids %}
+            <a class="btn soft sm" href="{% url 'asr:index' %}?model={{ lang.installed_model_ids.0 }}&lang={{ lang.code }}">{% t "استفاده در رونویسی" %}</a>
+          {% endif %}
+        {% else %}
+          <button type="button" class="btn primary sm js-download" data-id="{{ lang.model_id }}">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/>
+            </svg>
+            {% t "دانلود" %}
+          </button>
+          <span class="dl-status hint" data-status-for="{{ lang.model_id }}"></span>
+        {% endif %}
+      </div>
+      <div class="progress hidden" data-progress-for="{{ lang.model_id }}"><div class="progress-bar"></div></div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="empty hidden" id="language-search-empty">{% t "زبانی با این مشخصات پیدا نشد." %}</p>
+</section>
+
+<section class="card settings-links-card">
+  <h2 class="card-title">{% t "تنظیمات تکمیلی" %}</h2>
+  <p class="hint">
+    {% t "فایل‌های پایه (VAD، پاراگراف‌بندی و تشخیص خودکار زبان) و فهرست کامل مدل‌ها در صفحهٔ مدیریت مدل‌ها قرار دارند." %}
+  </p>
+  <div class="result-actions">
+    <a class="btn soft" href="{% url 'asr:models' %}">{% t "مدیریت مدل‌ها و فایل‌های پایه" %}</a>
+    <a class="btn ghost" href="{% url 'asr:history' %}">{% t "تاریخچهٔ رونویسی‌ها" %}</a>
+  </div>
+  <p class="hint settings-dir">{% t "پوشهٔ مدل‌ها:" %} <code dir="ltr">{{ models_dir }}</code></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'asr/models.js' %}" defer></script>
+<script src="{% static 'asr/settings.js' %}" defer></script>
+{% endblock %}

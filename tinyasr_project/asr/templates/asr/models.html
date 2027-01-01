@@ -1,0 +1,97 @@
+{% extends "asr/base.html" %}
+{% load static asr_extras i18n_tags %}
+{% block title %}{% t "مدل‌ها" %}{% endblock %}
+{% block extra_head %}<meta name="csrf-token" content="{{ csrf_token }}">{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% t "مدیریت مدل‌ها" %}</h1>
+    <p class="hint">
+      {% t "مدل‌ها در پوشهٔ زیر نگهداری می‌شوند. هر مدل گفتار را به یکی از زبان‌های خودش رونویسی می‌کند (یک زبان برای هر رونویسی)؛ برای نصب زبان دلخواه از صفحهٔ تنظیمات استفاده کنید." %}
+      <code dir="ltr">{{ models_dir }}</code>
+    </p>
+  </div>
+  <div class="head-actions">
+    <a class="btn primary sm" href="{% url 'asr:settings' %}">{% t "تنظیمات زبان‌ها" %}</a>
+    <span class="badge ok">{{ installed_count|fa_digits }} {% t "مدل نصب‌شده" %}</span>
+    {% if lib_version %}<span class="badge">{% t "نسخهٔ کتابخانه:" %} {{ lib_version|fa_digits }}</span>{% endif %}
+  </div>
+</div>
+
+{% if engine_error %}
+  <div class="alert" role="alert">{{ engine_error }}</div>
+{% endif %}
+
+<section class="card">
+  <h2 class="card-title">{% t "فایل‌های پایه" %}</h2>
+  <p class="hint">{% t "این فایل‌ها برای همهٔ مدل‌ها (VAD) یا برای امکانات اختیاری (پاراگراف‌بندی و تشخیص خودکار زبان) لازم‌اند." %}</p>
+  <div class="aux-grid">
+    {% for a in aux %}
+    <article class="aux-card {% if a.installed %}installed{% endif %}" data-id="{{ a.id }}">
+      <div class="model-head">
+        <h3>{{ a.title }}</h3>
+        {% if a.installed %}<span class="badge ok">{% t "نصب‌شده" %}</span>{% else %}<span class="badge">{% t "دانلود نشده" %}</span>{% endif %}
+      </div>
+      <p class="hint">{{ a.description }}</p>
+      <div class="model-sub"><code>{{ a.id }}</code><span>·</span><span>{{ a.size_mb|mb_fa }} {% t "مگابایت" %}</span></div>
+      <div class="model-actions">
+        {% if a.installed %}
+          <span class="hint">{% t "آماده است." %}</span>
+        {% else %}
+          <button type="button" class="btn primary sm js-download" data-id="{{ a.id }}">{% t "دانلود" %}</button>
+        {% endif %}
+        <span class="dl-status hint" data-status-for="{{ a.id }}"></span>
+      </div>
+      <div class="progress hidden" data-progress-for="{{ a.id }}"><div class="progress-bar"></div></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="models-section">
+  <div class="section-head">
+    <h2>{% t "مدل‌های زبانی" %} ({{ models|length|fa_digits }} {% t "مدل رسمی" %})</h2>
+    <span class="hint">{% t "مرتب‌شده بر اساس زبان؛ مدل‌های نصب‌شده در ابتدا" %}</span>
+  </div>
+  <div class="models-grid">
+    {% for m in models %}
+    <article class="model-card {% if m.installed %}installed{% endif %}" data-id="{{ m.id }}">
+      <div class="model-head">
+        <h3>{{ m.title }}</h3>
+        {% if m.installed %}<span class="badge ok">{% t "نصب‌شده" %}</span>{% else %}<span class="badge">{% t "دانلود نشده" %}</span>{% endif %}
+      </div>
+      <div class="model-sub">
+        <code dir="ltr">{{ m.id }}.tzf</code>
+        <span>·</span>
+        <span>{{ m.size_mb|mb_fa }} {% t "مگابایت" %}</span>
+      </div>
+      <div class="model-langs">
+        {% for l in m.language_labels %}<span class="lang-tag">{{ l }}</span>{% endfor %}
+      </div>
+      <div class="model-actions">
+        {% if m.installed %}
+          <a class="btn soft sm" href="{% url 'asr:index' %}?model={{ m.id }}">{% t "استفاده برای رونویسی" %}</a>
+        {% else %}
+          <button type="button" class="btn primary sm js-download" data-id="{{ m.id }}">{% t "دانلود" %}</button>
+        {% endif %}
+        <span class="dl-status hint" data-status-for="{{ m.id }}"></span>
+      </div>
+      <div class="progress hidden" data-progress-for="{{ m.id }}"><div class="progress-bar"></div></div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card tip-card">
+  <h2 class="card-title">{% t "دانلود از خط فرمان" %}</h2>
+  <p class="hint">{% t "همان کار از ترمینال (مثلاً برای دانلود دسته‌ای یا وقتی مرورگر بسته است):" %}</p>
+  <pre dir="ltr" class="code-block">source .venv/bin/activate
+python tinyasr_project/manage.py fetch_model fa en-fa fr-de en-ru-uk silero_vad tinypar tinylid
+python tinyasr_project/manage.py fetch_model --all</pre>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'asr/models.js' %}" defer></script>
+{% endblock %}

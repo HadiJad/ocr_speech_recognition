@@ -1,0 +1,332 @@
+{
+ "models": [
+  {
+   "id": "fa",
+   "langs": [
+    "fa"
+   ],
+   "size_mb": 34.2
+  },
+  {
+   "id": "en-fa",
+   "langs": [
+    "en",
+    "fa"
+   ],
+   "size_mb": 28.7
+  },
+  {
+   "id": "en-es-it-pt",
+   "langs": [
+    "en",
+    "es",
+    "it",
+    "pt"
+   ],
+   "size_mb": 30.7
+  },
+  {
+   "id": "en-ru-uk",
+   "langs": [
+    "en",
+    "ru",
+    "uk"
+   ],
+   "size_mb": 31.9
+  },
+  {
+   "id": "en-km",
+   "langs": [
+    "en",
+    "km"
+   ],
+   "size_mb": 28.7
+  },
+  {
+   "id": "ar",
+   "langs": [
+    "ar",
+    "ar-EG",
+    "ar-Levantine",
+    "ar-Gulf",
+    "ar-IQ",
+    "ar-MA",
+    "ar-DZ",
+    "ar-TN",
+    "ar-LY",
+    "ar-SD",
+    "ar-YE",
+    "ar-MR"
+   ],
+   "size_mb": 29.8
+  },
+  {
+   "id": "fr-de",
+   "langs": [
+    "fr",
+    "de"
+   ],
+   "size_mb": 30.8
+  },
+  {
+   "id": "zh",
+   "langs": [
+    "zh-Hans",
+    "zh-Hant"
+   ],
+   "size_mb": 35.5
+  },
+  {
+   "id": "ja",
+   "langs": [
+    "ja",
+    "ja-Hira",
+    "ja-Kana"
+   ],
+   "size_mb": 37.0
+  },
+  {
+   "id": "ko",
+   "langs": [
+    "ko"
+   ],
+   "size_mb": 36.0
+  },
+  {
+   "id": "tr-az",
+   "langs": [
+    "tr",
+    "az"
+   ],
+   "size_mb": 29.9
+  },
+  {
+   "id": "hi-mr-ur",
+   "langs": [
+    "hi",
+    "hi-Deva",
+    "mr",
+    "mr-Deva",
+    "ur"
+   ],
+   "size_mb": 30.4
+  },
+  {
+   "id": "bn",
+   "langs": [
+    "bn"
+   ],
+   "size_mb": 34.2
+  },
+  {
+   "id": "el",
+   "langs": [
+    "el"
+   ],
+   "size_mb": 34.2
+  },
+  {
+   "id": "he",
+   "langs": [
+    "he"
+   ],
+   "size_mb": 36.0
+  },
+  {
+   "id": "vi",
+   "langs": [
+    "vi"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "id-ms",
+   "langs": [
+    "id",
+    "ms"
+   ],
+   "size_mb": 29.9
+  },
+  {
+   "id": "pl-cs-sk",
+   "langs": [
+    "pl",
+    "cs",
+    "sk"
+   ],
+   "size_mb": 30.3
+  },
+  {
+   "id": "ro-sq",
+   "langs": [
+    "ro",
+    "sq"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "hu-fi-et",
+   "langs": [
+    "hu",
+    "fi",
+    "et"
+   ],
+   "size_mb": 36.0
+  },
+  {
+   "id": "nl-sv-no-da-is-af",
+   "langs": [
+    "nl",
+    "sv",
+    "no-Bokmål",
+    "no-Nynorsk",
+    "da",
+    "is",
+    "af"
+   ],
+   "size_mb": 36.5
+  },
+  {
+   "id": "bg-sr-hr-bs-sl-mk",
+   "langs": [
+    "bg",
+    "sr",
+    "sr_latn",
+    "hr",
+    "bs",
+    "sl",
+    "mk"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "ka-hy",
+   "langs": [
+    "ka",
+    "hy"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "kk-ky",
+   "langs": [
+    "kk",
+    "ky"
+   ],
+   "size_mb": 36.0
+  },
+  {
+   "id": "lt-lv",
+   "langs": [
+    "lt",
+    "lv"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "uz",
+   "langs": [
+    "en",
+    "uz-Latn",
+    "uz-Latin-Russian",
+    "uz-Cyrl"
+   ],
+   "size_mb": 32.6
+  },
+  {
+   "id": "ku",
+   "langs": [
+    "ku-Kurmanji",
+    "ku-Sorani"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "tg",
+   "langs": [
+    "tg"
+   ],
+   "size_mb": 35.0
+  },
+  {
+   "id": "tk",
+   "langs": [
+    "tk"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "mn",
+   "langs": [
+    "mn"
+   ],
+   "size_mb": 35.0
+  },
+  {
+   "id": "my",
+   "langs": [
+    "my"
+   ],
+   "size_mb": 34.2
+  },
+  {
+   "id": "am",
+   "langs": [
+    "am"
+   ],
+   "size_mb": 35.0
+  },
+  {
+   "id": "be",
+   "langs": [
+    "be"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "ta-te-kn-ml",
+   "langs": [
+    "ta",
+    "te",
+    "kn",
+    "ml"
+   ],
+   "size_mb": 37.0
+  },
+  {
+   "id": "gu-bn-pa-si-or-as",
+   "langs": [
+    "gu",
+    "bn",
+    "pa",
+    "si",
+    "or",
+    "as"
+   ],
+   "size_mb": 36.5
+  },
+  {
+   "id": "th-lo",
+   "langs": [
+    "th",
+    "lo"
+   ],
+   "size_mb": 35.1
+  },
+  {
+   "id": "tt-ba",
+   "langs": [
+    "tt",
+    "ba"
+   ],
+   "size_mb": 36.0
+  },
+  {
+   "id": "yue",
+   "langs": [
+    "yue"
+   ],
+   "size_mb": 37.9
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{% extends "asr/base.html" %}
+{% load static asr_extras i18n_tags %}
+{% block title %}{% t "اسناد خط‌خوان" %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'ocr/ocr.css' %}">{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% t "اسناد خط‌خوان (تشخیص متن)" %}</h1>
+    <p class="hint">{% t "همهٔ تصویرها و PDF‌هایی که با خط‌خوان پردازش شده‌اند" %} ({{ page_obj.paginator.count|fa_digits }} {% t "سند" %}).</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn primary" href="{% url 'ocr:index' %}">{% t "تشخیص سند جدید" %}</a>
+  </div>
+</div>
+
+{% if documents %}
+<div class="history-list">
+  {% for d in documents %}
+  <article class="card history-item {% if d.status == 'error' %}is-error{% endif %}">
+    <div class="history-main">
+      <div class="history-top">
+        <a class="history-title" href="{% url 'ocr:detail' d.pk %}">
+          {% if d.text %}{{ d.text|truncatechars:120 }}{% else %}{% if d.original_name %}{{ d.original_name }}{% else %}{% t "(بدون متن)" %}{% endif %}{% endif %}
+        </a>
+        {% if d.status == "done" %}
+          <span class="badge ok">{% t "انجام شد" %}</span>
+        {% elif d.status == "error" %}
+          <span class="badge err">{% t "خطا" %}</span>
+        {% else %}
+          <span class="badge">{{ d.get_status_display|tr }}</span>
+        {% endif %}
+      </div>
+      <div class="history-meta">
+        <span>{{ d.created_at|date:"Y/m/d H:i"|fa_digits }}</span>
+        <span>{{ d.get_kind_display|tr }}</span>
+        {% if d.status != "error" %}
+          <span>{% t "صفحه‌ها:" %} {{ d.processed_pages|fa_digits }}{% if d.page_count > d.processed_pages %} {% t "از" %} {{ d.page_count|fa_digits }}{% endif %}</span>
+          <span>{% t "خطوط:" %} {{ d.lines_count|fa_digits }}</span>
+          <span>{% t "نامطمئن:" %} {{ d.unsure_words|fa_digits }} {% t "کلمه" %} / {{ d.unsure_lines|fa_digits }} {% t "خط" %}</span>
+          <span>{% t "زمان:" %} {{ d.processing_time|floatformat:2|fa_digits }} {% t "ثانیه" %}</span>
+        {% endif %}
+        {% if d.nastaliq %}<span>{% t "نستعلیق" %}</span>{% endif %}
+        <span>{% t "فایل:" %} {{ d.original_name|truncatechars:36 }}</span>
+      </div>
+      {% if d.status == "error" and d.error %}
+        <p class="history-error">{{ d.error }}</p>
+      {% endif %}
+    </div>
+    <div class="history-actions">
+      <a class="btn soft sm" href="{% url 'ocr:detail' d.pk %}">{% t "مشاهده" %}</a>
+      {% if d.status == "done" %}
+        <a class="btn soft sm" href="{% url 'ocr:api_txt' d.pk %}">TXT</a>
+        {% if ocr.docx_available %}<a class="btn soft sm" href="{% url 'ocr:api_docx' d.pk %}">DOCX</a>{% endif %}
+      {% endif %}
+      <form method="post" action="{% url 'ocr:delete' d.pk %}"
+            data-confirm="{% t "این سند و فایل‌های آن برای همیشه حذف شود؟" %}">
+        {% csrf_token %}
+        <button type="submit" class="btn danger sm">{% t "حذف" %}</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="pagination" aria-label="{% t "صفحه‌بندی" %}">
+  {% if page_obj.has_previous %}
+    <a class="btn soft sm" href="?page={{ page_obj.previous_page_number }}">{% t "صفحهٔ قبل" %}</a>
+  {% endif %}
+  <span class="hint">{% t "صفحهٔ {n} از {total}" n=page_obj.number|fa_digits total=page_obj.paginator.num_pages|fa_digits %}</span>
+  {% if page_obj.has_next %}
+    <a class="btn soft sm" href="?page={{ page_obj.next_page_number }}">{% t "صفحهٔ بعد" %}</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="card empty-card">
+  <p>{% t "هنوز هیچ سندی با خط‌خوان پردازش نشده است." %}</p>
+  <a class="btn primary" href="{% url 'ocr:index' %}">{% t "اولین تصویر یا PDF را بخوانید" %}</a>
+</div>
+{% endif %}
+{% endblock %}

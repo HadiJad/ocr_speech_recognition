@@ -1,0 +1,152 @@
+{% extends "asr/base.html" %}
+{% load static asr_extras i18n_tags %}
+{% block title %}{% t "رونویسی گفتار" %}{% endblock %}
+{% block extra_head %}<meta name="csrf-token" content="{{ csrf_token }}">{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{% t "صدا را به متن تبدیل کنید —" %} <span>{% t "روی همین دستگاه" %}</span></h1>
+  <p>{% t "فایل صوتی بگذارید یا صدای خود را ضبط کنید؛ مدل‌های سبک و چندزبانهٔ tinyASR بدون اینترنت و بدون ارسال داده به بیرون رونویسی می‌کنند." %}</p>
+</section>
+
+<section class="card input-card" aria-label="{% t "ورودی صوتی" %}">
+  <div class="capture-grid">
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="{% t "انتخاب یا رها کردن فایل صوتی" %}">
+      <input type="file" id="file-input" hidden
+             accept="audio/*,video/mp4,video/webm,.wav,.mp3,.m4a,.ogg,.oga,.opus,.webm,.flac,.aac,.mp4">
+      <div class="dz-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v2.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V15"/>
+        </svg>
+      </div>
+      <p class="dz-title">{% t "فایل صوتی را اینجا رها کنید" %}</p>
+      <p class="dz-sub">{% t "یا برای انتخاب کلیک کنید — WAV، MP3، M4A، OGG، WEBM، FLAC، OPUS، MP4" %}</p>
+      <div class="file-chip hidden" id="file-chip">
+        <span class="file-ic" aria-hidden="true">♪</span>
+        <span class="file-meta">
+          <strong id="file-name"></strong>
+          <small id="file-size"></small>
+        </span>
+        <button type="button" class="chip-x" id="file-clear" title="{% t "حذف فایل" %}" aria-label="{% t "حذف فایل" %}">×</button>
+      </div>
+    </div>
+
+    <div class="recorder">
+      <button type="button" id="record-btn" class="record-btn" aria-pressed="false">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="record-label">{% t "شروع ضبط صدا" %}</span>
+      </button>
+      <div class="rec-status" id="rec-status">{% t "میکروفون: آمادهٔ ضبط" %}</div>
+      <div class="rec-timer hidden" id="rec-timer" aria-live="off">۰۰:۰۰</div>
+    </div>
+  </div>
+
+  <div class="options-grid">
+    <label class="field">
+      <span>{% t "مدل" %}</span>
+      <select id="model-select">
+        <option value="auto">{% t "تشخیص خودکار" %}</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>{% t "زبان" %}</span>
+      <select id="language-select">
+        <option value="auto">{% t "تشخیص خودکار" %}</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>{% t "حالت دقت" %}</span>
+      <select id="beam-select">
+        <option value="1">{% t "سریع (beam=1)" %}</option>
+        <option value="4" selected>{% t "متعادل (beam=4)" %}</option>
+        <option value="8">{% t "دقیق (beam=8)" %}</option>
+      </select>
+    </label>
+  </div>
+
+  <details class="advanced">
+    <summary>{% t "تنظیمات پیشرفته — راهنمای متنی برای نام‌ها و اصطلاحات (اختیاری)" %}</summary>
+    <div class="advanced-grid">
+      <label class="field">
+        <span>{% t "عنوان / نام (بالاترین تأثیر)" %}</span>
+        <input id="ctx-title" type="text" maxlength="500" placeholder="{% t "مثلاً نام مخاطب، کانال یا موضوع" %}">
+      </label>
+      <label class="field">
+        <span>{% t "توضیح" %}</span>
+        <input id="ctx-desc" type="text" maxlength="2000" placeholder="{% t "مثلاً بیوگرافی یا توضیح گفت‌وگو" %}">
+      </label>
+      <label class="field">
+        <span>{% t "کپشن" %}</span>
+        <input id="ctx-caption" type="text" maxlength="2000" placeholder="{% t "مثلاً کپشن ویدیو" %}">
+      </label>
+    </div>
+    <p class="hint">{% t "کلمات این متن‌ها در تشخیص درست نام‌های خاص و اصطلاحات به مدل کمک می‌کنند." %}</p>
+  </details>
+
+  <div class="actions">
+    <button type="button" id="submit-btn" class="btn primary" disabled>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v10m0 0 4-4m-4 4-4-4"/><path d="M4 15v2.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V15"/>
+      </svg>
+      {% t "رونویسی کن" %}
+    </button>
+    <span class="hint" id="model-hint"></span>
+  </div>
+</section>
+
+<div id="alert" class="alert hidden" role="alert"></div>
+
+<section class="card status-card hidden" id="status-card" aria-live="polite">
+  <div class="spinner" aria-hidden="true"></div>
+  <div>
+    <strong id="status-title">{% t "در حال رونویسی…" %}</strong>
+    <p class="hint" id="status-sub">
+      {% t "صفحه را نبندید؛ متن به‌محض آماده‌شدن نمایش داده می‌شود. زمان سپری‌شده:" %}
+      <span id="status-elapsed">۰</span> {% t "ثانیه" %}
+    </p>
+  </div>
+</section>
+
+<section class="card result-card hidden" id="result-card" aria-live="polite">
+  <div class="result-head">
+    <h2>{% t "متن رونویسی‌شده" %}</h2>
+    <div class="chips" id="result-meta"></div>
+  </div>
+  <div class="result-text" id="result-text" dir="auto"></div>
+  <audio id="result-audio" class="result-audio" controls preload="none"></audio>
+  <div class="result-actions">
+    <button type="button" class="btn soft" id="copy-btn">{% t "کپی متن" %}</button>
+    <a class="btn soft" id="txt-link" href="#" download>{% t "دانلود TXT" %}</a>
+    <a class="btn soft" id="srt-link" href="#" download>{% t "دانلود SRT" %}</a>
+    <a class="btn ghost" id="detail-link" href="#">{% t "صفحهٔ جزئیات" %}</a>
+  </div>
+  <details class="words-details">
+    <summary>{% t "کلمات و زمان‌بندی" %} (<span id="words-count">۰</span> {% t "کلمه" %})</summary>
+    <div class="words" id="result-words"></div>
+  </details>
+</section>
+
+<section class="recent-section" id="recent-section">
+  <div class="section-head">
+    <h2>{% t "رونویسی‌های اخیر" %}</h2>
+    <a href="{% url 'asr:history' %}">{% t "همهٔ تاریخچه ←" %}</a>
+  </div>
+  <div class="recent-list" id="recent-list">
+    {% for t in recent %}
+      <a class="recent-item" href="{% url 'asr:detail' t.pk %}">
+        <span class="recent-ic" aria-hidden="true">📝</span>
+        <span class="recent-body">
+          <strong class="recent-text">{{ t.text|default:"(بدون متن)"|truncatechars:90 }}</strong>
+          <small>{{ t.language|lang_label }} · {{ t.duration|duration_fa }} · {{ t.created_at|date:"Y/m/d H:i"|fa_digits }}</small>
+        </span>
+      </a>
+    {% empty %}
+      <p class="empty" id="recent-empty">{% t "هنوز رونویسی‌ای ثبت نشده است. اولین فایل خود را رونویسی کنید!" %}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'asr/app.js' %}" defer></script>
+{% endblock %}
